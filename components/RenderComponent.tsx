@@ -19,7 +19,6 @@ import {
 } from '@shopify/polaris-icons';
 import { LiveEditor, LiveProvider } from 'react-live';
 import { Contributor, PageComponent, Platform, UserEventType, ComponentVariant } from '@/types';
-import { track } from '@vercel/analytics';
 
 const getContributorLink = ({ username, platform }: Contributor) => {
   switch (platform) {
@@ -281,7 +280,6 @@ export const RenderComponent = ({
                 onClick={() => {
                   navigator.clipboard.writeText(filteredTabs[tab].content);
                   toggleActive();
-                  track('Copy File', { component: title, file: filteredTabs[tab]?.title, variant });
                 }}
               />
             </div>

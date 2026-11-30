@@ -13,7 +13,8 @@
     "start": "next start",
     "lint": "next lint",
     "generate-tabs": "node scripts/generate-tabs.js",
-    "prebuild": "yarn generate-tabs"
+    "prebuild": "yarn generate-tabs",
+    "deploy": "yarn build && wrangler deploy"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.1.0",
@@ -26,7 +27,6 @@
     "@types/node": "20.4.9",
     "@types/react": "18.2.47",
     "@types/react-dom": "18.2.7",
-    "@vercel/analytics": "^1.1.1",
     "autoprefixer": "10.4.14",
     "eslint": "8.46.0",
     "eslint-config-next": "13.4.13",
@@ -45,6 +45,7 @@
   },
   "packageManager": "yarn@4.0.2",
   "devDependencies": {
-    "@shopify/polaris-types": "^1.0.1"
+    "@shopify/polaris-types": "^1.0.1",
+    "wrangler": "4"
   }
 }

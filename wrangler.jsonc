@@ -1,0 +1,23 @@
+// Cloudflare Worker for www.polariscomponents.dev, on the IMPACTS account.
+// Deploy: yarn deploy (this folder uses the `impacts` wrangler auth profile).
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "polaris-components",
+  "account_id": "cf92adb8f4cb3d89058e3f9eac95fcf1",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-11-30",
+  "assets": {
+    "directory": "./out",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    // Redirects and the /components/<name> page are handled in worker/index.ts.
+    "run_worker_first": true
+  },
+  // Cloudflare creates and manages these DNS records; www is the real site (see worker/index.ts).
+  "routes": [
+    { "pattern": "www.polariscomponents.dev", "custom_domain": true },
+    { "pattern": "polariscomponents.dev", "custom_domain": true }
+  ],
+  "workers_dev": false,
+  "observability": { "enabled": true }
+}

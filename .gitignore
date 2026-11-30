@@ -39,3 +39,6 @@ next-env.d.ts
 # agent / browser-automation artifacts (never commit)
 .playwright-mcp/
 .context/
+
+# wrangler
+.wrangler

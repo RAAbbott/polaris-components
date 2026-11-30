@@ -3,7 +3,6 @@ import { useRouter } from 'next/router';
 import { Badge, Frame, Navigation, TopBar, useBreakpoints } from '@shopify/polaris';
 import { AppsIcon, ChevronRightIcon, HomeIcon, ChatIcon, CodeIcon } from '@shopify/polaris-icons';
 import '@shopify/polaris/build/esm/styles.css';
-import { Analytics } from '@vercel/analytics/react';
 
 export const Layout = ({ children }: PropsWithChildren) => {
   const [showMobileNav, setShowMobileNav] = useState(false);
@@ -156,7 +155,6 @@ export const Layout = ({ children }: PropsWithChildren) => {
   );
   return (
     <>
-      <Analytics />
       <Frame
         navigation={AppNavigation}
         topBar={topBar}
